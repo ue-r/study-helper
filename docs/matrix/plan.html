@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>行列計算の学習プラン</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --text:#1f2933; --sub:#52606d; --line:#d5dbe1; --accent:#176b5b; --soft:#edf5f3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#15191d; --text:#e6eaee; --sub:#a5b0ba; --line:#37414a; --accent:#6cc7b3; --soft:#1d2b29; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.4; margin:0 0 4px; }
+  h2 { font-size:1.2rem; margin:44px 0 12px; }
+  h3 { font-size:1rem; margin:0; }
+  p { margin:0 0 8px; }
+  .sub { color:var(--sub); font-size:.9rem; }
+  .goal { background:var(--soft); padding:18px 20px; border-radius:8px; margin-top:24px; }
+  .goal strong { color:var(--accent); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); }
+  th { color:var(--sub); font-size:.85rem; font-weight:600; }
+  td:nth-child(2) { white-space:nowrap; }
+  ol { list-style:none; margin:0; padding:0; }
+  ol li { padding:16px 0; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>行列計算の学習プラン</h1>
+  <p class="sub">作成日 2026-12-27 / 1回60分を週2回 / 全8回、約4週間</p>
+
+  <section class="goal">
+    <p><strong>目標</strong></p>
+    <p>測定した点からタッチ位置のずれを直す行列を求め、Pythonの関数にできる。なぜ元に戻るのかを、自分の言葉で説明できる。</p>
+  </section>
+
+  <h2>いまの理解度</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>項目</th><th>判定</th><th>次にすること</th></tr></thead>
+      <tbody>
+        <tr><td>行列の読み方、和とスカラー倍</td><td>理解している</td><td>必要なときに思い出す</td></tr>
+        <tr><td>行列とベクトルの積、行列どうしの積</td><td>理解している</td><td>列で読む見方を加える(第1回)</td></tr>
+        <tr><td>連立方程式と、行列で解く方法</td><td>理解している</td><td>測定した点から行列を求めるのに使う(第5回)</td></tr>
+        <tr><td>元に戻す行列(逆行列)</td><td>理解している</td><td>公式と、戻せる条件を加える(第2回)</td></tr>
+        <tr><td>点を動かす行列</td><td>理解している</td><td>平行移動も扱えるようにする(第4回)</td></tr>
+        <tr><td>かける順序で結果が変わる理由</td><td>手順だけ</td><td>図と予想で理由をつかむ(第1回)</td></tr>
+        <tr><td>行列式</td><td>未習得</td><td>面積の倍率から入る(第2回)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>進め方</h2>
+  <p>毎回、計算の前に結果を予想する。最後の10分で検算し、まだ説明できない点を書き出して次の回につなげる。</p>
+  <ol>
+    <li>
+      <h3>第1回 列で読む行列と、かける順序</h3>
+      <p class="sub">60分</p>
+      <p>行列の列を「点(1, 0)と(0, 1)の行き先」として読む。回転と反転を2通りの順で行い、図に描いて比べる。</p>
+      <p>応用例: CSSのtransform、画像の回転と反転。</p>
+      <p>豆知識: CSSのmatrix(a, b, c, d, e, f)は、行列の数を列の順に並べる。行き先が列に並ぶ、という見方と同じ。</p>
+      <p>終わりの確認: 2つの動きの結果を計算前に予想し、順序で結果が変わる理由を説明する。</p>
+    </li>
+    <li>
+      <h3>第2回 行列式と逆行列</h3>
+      <p class="sub">60分</p>
+      <p>行列で動かすと面積が何倍になるかを調べ、行列式につなげる。2×2の逆行列の公式を導き、行列式が0だと戻せない理由を考える。</p>
+      <p>応用例: タッチパネルのずれが、補正できる故障かどうかの判定。</p>
+      <p>豆知識: 行列式の研究は「行列」という言葉より古い。17世紀の日本でも、関孝和が研究していた。</p>
+      <p>終わりの確認: 3つの行列について、元に戻せるかを面積の倍率から判定し、戻せるものは逆行列を求めて検算する。</p>
+    </li>
+    <li>
+      <h3>第3回 Pythonで書く、第1・2回の復習</h3>
+      <p class="sub">60分</p>
+      <p>点を動かす関数と、元に戻す関数をPythonで書く。動かして戻すと元の点になることを、テストで確かめる。</p>
+      <p>応用例: たくさんの点をまとめて変換する一括処理。</p>
+      <p>豆知識: LLMを含むニューラルネットワークの計算でも、中心になるのは行列の積。</p>
+      <p>終わりの確認: 関数がテストを通り、元に戻せない行列を渡したときの扱いも決めてある。</p>
+    </li>
+    <li>
+      <h3>第4回 位置のずれも行列で扱う</h3>
+      <p class="sub">60分</p>
+      <p>全体が横や縦にずれる動き(平行移動)が、2×2の行列では表せないことを確かめる。点に1を加えて3つの数にし、3×3の行列で表す。</p>
+      <p>応用例: ゲームや地図の座標変換、画面の拡大とスクロール。</p>
+      <p>豆知識: 3つ目の数を1にするだけで、足し算だった平行移動も、行列のかけ算にまとめられる。</p>
+      <p>終わりの確認: 拡大と平行移動を1つの行列にまとめ、順序を変えると結果が違うことを確かめる。</p>
+    </li>
+    <li>
+      <h3>第5回 3点の測定から補正行列を求める</h3>
+      <p class="sub">60分</p>
+      <p>画面の3か所に触ったと想定し、記録された位置と本来の位置から、補正行列の6つの数を連立方程式で求める。</p>
+      <p>応用例: タッチパネルの3点補正。決まった印を順に触ってもらい、ずれを測る方法。</p>
+      <p>豆知識: 求めたい数は6つ。1点から式が2つ得られるので、3点でちょうど足りる。ただし、3点が一直線に並ぶと求められない。</p>
+      <p>終わりの確認: 求めた行列で、計算に使っていない4点目を補正し、本来の位置に合うか確かめる。</p>
+    </li>
+    <li>
+      <h3>第6回 復習と予備</h3>
+      <p class="sub">60分</p>
+      <p>第1〜5回で説明できなかった点を解消する。余裕があれば、気になる応用例を1つ選んで調べる。</p>
+      <p>応用例: 自分で選んだもの。例: 写真のゆがみ補正、ロボットの腕の位置計算、3Dグラフィックス。</p>
+      <p>豆知識: 選んだ応用例に合わせて紹介する。</p>
+      <p>終わりの確認: 第5回の手順を、何も見ずに順番どおり説明する。</p>
+    </li>
+    <li>
+      <h3>第7回 測定の誤差と最小二乗法</h3>
+      <p class="sub">60分</p>
+      <p>触った位置に誤差があると、3点補正の結果がどう変わるかを試す。多くの点に全体として最もよく合う行列を求める方法(最小二乗法)を学ぶ。</p>
+      <p>応用例: 機械学習の線形回帰。データに合う直線を求める計算と、考え方が同じ。</p>
+      <p>豆知識: 点を増やすと、1点ごとの誤差の影響をならせる。</p>
+      <p>終わりの確認: 誤差のある模擬データで、3点補正と多点補正のずれの大きさを比べ、違いを説明する。</p>
+    </li>
+    <li>
+      <h3>第8回 仕上げ</h3>
+      <p class="sub">60分</p>
+      <p>ずれと誤差のある模擬データを受け取り、補正行列を求め、関数にして、結果を検証するところまでを通して行う。</p>
+      <p>応用例: ディスプレイの色の補正。</p>
+      <p>豆知識: 色も赤・緑・青の3つの数で表せるので、3×3の行列を使って補正する方法がある。</p>
+      <p>終わりの確認: 下の「目標に届いたかの確認」に取り組む。</p>
+    </li>
+  </ol>
+
+  <h2>目標に届いたかの確認</h2>
+  <p>初めて見る模擬データから補正行列を求め、計算に使っていない点で検証する。そのうえで、ずれを行列で表す理由、元に戻せる条件、点を増やす利点の3つを、何も見ずに説明する。</p>
+</main>
+</body>
+</html>

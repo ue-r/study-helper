@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{題材}}の学習プラン</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --text:#1f2933; --sub:#52606d; --line:#d5dbe1; --accent:#176b5b; --soft:#edf5f3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#15191d; --text:#e6eaee; --sub:#a5b0ba; --line:#37414a; --accent:#6cc7b3; --soft:#1d2b29; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.4; margin:0 0 4px; }
+  h2 { font-size:1.2rem; margin:44px 0 12px; }
+  h3 { font-size:1rem; margin:0; }
+  p { margin:0 0 8px; }
+  .sub { color:var(--sub); font-size:.9rem; }
+  .goal { background:var(--soft); padding:18px 20px; border-radius:8px; margin-top:24px; }
+  .goal strong { color:var(--accent); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); }
+  th { color:var(--sub); font-size:.85rem; font-weight:600; }
+  td:nth-child(2) { white-space:nowrap; }
+  ol { list-style:none; margin:0; padding:0; }
+  ol li { padding:16px 0; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{題材}}の学習プラン</h1>
+  <p class="sub">作成日 {{作成日}} / {{1回の時間}}を{{頻度}} / {{期間}}</p>
+
+  <section class="goal">
+    <p><strong>目標</strong></p>
+    <p>{{目標}}</p>
+  </section>
+
+  <h2>いまの理解度</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>項目</th><th>判定</th><th>次にすること</th></tr></thead>
+      <tbody>
+        <!-- 項目の数だけ繰り返す。判定: 理解している / 手順だけ / 未習得 / 前提待ち -->
+        <tr><td>{{項目}}</td><td>{{判定}}</td><td>{{次にすること}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>進め方</h2>
+  <ol>
+    <!-- 回の数だけ繰り返す -->
+    <li>
+      <h3>第{{番号}}回 {{テーマ}}</h3>
+      <p class="sub">{{時間}}</p>
+      <p>{{やること}}</p>
+      <p>応用例: {{応用例}}</p>
+      <!-- 豆知識は希望があるときだけ入れる -->
+      <p>豆知識: {{豆知識}}</p>
+      <p>終わりの確認: {{確認問題}}</p>
+    </li>
+  </ol>
+
+  <h2>目標に届いたかの確認</h2>
+  <p>{{最終確認の方法}}</p>
+</main>
+</body>
+</html>
