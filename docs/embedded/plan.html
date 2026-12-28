@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>組み込みの学習プラン</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --text:#1f2933; --sub:#52606d; --line:#d5dbe1; --accent:#176b5b; --soft:#edf5f3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#15191d; --text:#e6eaee; --sub:#a5b0ba; --line:#37414a; --accent:#6cc7b3; --soft:#1d2b29; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.4; margin:0 0 4px; }
+  h2 { font-size:1.2rem; margin:44px 0 12px; }
+  h3 { font-size:1rem; margin:0; }
+  p { margin:0 0 8px; }
+  .sub { color:var(--sub); font-size:.9rem; }
+  .goal { background:var(--soft); padding:18px 20px; border-radius:8px; margin-top:24px; }
+  .goal strong { color:var(--accent); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); }
+  th { color:var(--sub); font-size:.85rem; font-weight:600; }
+  td:nth-child(2) { white-space:nowrap; }
+  ol { list-style:none; margin:0; padding:0; }
+  ol li { padding:16px 0; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>組み込みの学習プラン</h1>
+  <p class="sub">作成日 2026-12-28 / 1回60分を週1〜2回(年末年始に3回) / 全8回、1月末まで</p>
+
+  <section class="goal">
+    <p><strong>目標</strong></p>
+    <p>配線とGPIOの設定を自分で決め、空のファイルから小さなプログラムを書ける。コードの1行が部品をどう動かすかを説明でき、MP3再生の話についていける。</p>
+  </section>
+
+  <h2>いまの理解度</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>項目</th><th>判定</th><th>次にすること</th></tr></thead>
+      <tbody>
+        <tr><td>Cの基本、ポインタ</td><td>理解している</td><td>例を減らし、見ないで書く(第2回)</td></tr>
+        <tr><td>GPIOの入出力、レジスタへの書き込み</td><td>理解している</td><td>実物で値の変化を見る(第1回)</td></tr>
+        <tr><td>部品との通信、ドライバの層</td><td>理解している</td><td>LCDの命令を実際にたどる(第5回)</td></tr>
+        <tr><td>電気と配線</td><td>ほぼ理解</td><td>配線を自分で決める(第2回)</td></tr>
+        <tr><td>CPUとスタック</td><td>ほぼ理解</td><td>SPの動きをデバッガで見る(第3回)</td></tr>
+        <tr><td>コードからLEDまでの全体の流れ</td><td>手順だけ</td><td>1行ずつ止めてつなげる(第1回)</td></tr>
+        <tr><td>コンパイルとリンク</td><td>手順だけ</td><td>できるファイルを確かめる(第3回)</td></tr>
+        <tr><td>割り込み</td><td>手順だけ</td><td>割り込みでボタンを受け取る(第4回)</td></tr>
+        <tr><td>音の再生</td><td>未習得</td><td>周期とバッファから入る(第7・8回)</td></tr>
+        <tr><td>ディスプレイ表示</td><td>未確認</td><td>実物で確かめる(第5回)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>進め方</h2>
+  <p>Pico 2とデバッガを使い、毎回「配線する、予想する、動かす、変えてみる、自分の言葉で説明する」の順で進める。</p>
+  <ol>
+    <li>
+      <h3>第1回 コードからLEDまでの全体像</h3>
+      <p class="sub">年末年始 / 60分</p>
+      <p>Lチカを配線して書き込み、デバッガで1行ずつ止めながら、レジスタの値とLEDが変わる瞬間を見る。gpio_initを消すと何が変わるかも試す。</p>
+      <p>応用例: 機器の表示灯。電源や通信の状態を知らせるランプ。</p>
+      <p>豆知識: デバッグ用のPico 2と動作用のPico 2は、主に2本の信号線(SWCLKとSWDIO)でやり取りする。</p>
+      <p>終わりの確認: コードを書いてからLEDが光るまでを、何も見ずに説明する。</p>
+    </li>
+    <li>
+      <h3>第2回 ボタンとLEDを空のファイルから書く</h3>
+      <p class="sub">年末年始 / 60分</p>
+      <p>使うピンと配線を自分で決め、ボタンを押している間だけLEDが光るプログラムを、空のファイルから書く。</p>
+      <p>応用例: リモコンやゲーム機のボタン。</p>
+      <p>豆知識: ボタンは1回押しただけでも、接点が細かく跳ねて何度も押したように見えることがある。これをチャタリングという。</p>
+      <p>終わりの確認: 別のピンに替え、配線とコードの両方を直して動かす。</p>
+    </li>
+    <li>
+      <h3>第3回 ビルドとメモリ</h3>
+      <p class="sub">年末年始 / 60分</p>
+      <p>ビルドでできるファイルを順に確かめる。関数を呼ぶところで止め、PCとSPがどう変わるかをデバッガで見る。</p>
+      <p>応用例: エラーのときに見るスタックトレース。</p>
+      <p>豆知識: 関数を呼びすぎてスタックがあふれることを、スタックオーバーフローという。有名な質問サイトの名前にもなっている。</p>
+      <p>終わりの確認: プログラム、変数、戻る場所が、それぞれどこにあるかを説明する。</p>
+    </li>
+    <li>
+      <h3>第4回 割り込みとタイマー</h3>
+      <p class="sub">1月 / 60分</p>
+      <p>待っている間はボタンに反応しないプログラムを、割り込みを使って書き直し、短く押しても反応させる。</p>
+      <p>応用例: キーの入力、一定時間ごとの測定、省電力の待機。</p>
+      <p>豆知識: Webのクリックイベントと考え方が似ている。違うのは、CPUの仕組みそのものが、いまの処理を中断すること。</p>
+      <p>終わりの確認: 割り込みが起きてから元の処理に戻るまでを、順番に説明する。</p>
+    </li>
+    <li>
+      <h3>第5回 LCDに表示されるまで</h3>
+      <p class="sub">1月 / 60分</p>
+      <p>四角を1つ描く命令を、アプリからドライバの層、SPIの回路、LCDまで順にたどる。</p>
+      <p>応用例: スマートウォッチや家電の画面。</p>
+      <p>豆知識: SPIは、1980年代にモトローラが開発した通信の方式。いまも多くの部品で使われている。</p>
+      <p>終わりの確認: 四角を描くとき、それぞれの層が何をしているかを説明する。</p>
+    </li>
+    <li>
+      <h3>第6回 復習と予備</h3>
+      <p class="sub">1月 / 60分</p>
+      <p>第1〜5回で説明できなかったところをやり直す。余裕があれば、小さな作品を1つ考える。</p>
+      <p>応用例: 自分で選んだもの。例: 反射神経ゲーム、タイマー、温度計。</p>
+      <p>豆知識: 選んだ応用例に合わせて紹介する。</p>
+      <p>終わりの確認: 第1回の全体像を、LEDではなくLCDの場合で説明する。</p>
+    </li>
+    <li>
+      <h3>第7回 音の基本</h3>
+      <p class="sub">1月 / 60分</p>
+      <p>一定の周期で0と1をくり返す信号を出す。音を出す部品がなければ、LEDの明るさの変化で確かめる。数を先にためておくバッファと、CPUの代わりにデータを送るDMAの考え方を学ぶ。</p>
+      <p>応用例: 電子音のアラーム、モーターの速さの調整。</p>
+      <p>豆知識: CDが1秒に44,100個の数を使うのは、人に聞こえる約20kHzまでの音を表すのに、その2倍以上が必要なため。</p>
+      <p>終わりの確認: 音が途切れる理由と、途切れないようにする方法を説明する。</p>
+    </li>
+    <li>
+      <h3>第8回 MP3再生の予習</h3>
+      <p class="sub">勉強会の直前 / 60分</p>
+      <p>ファイルを読む、圧縮をほどく、バッファにためる、音の基板へ送る、という流れを1枚の図にする。わからない点を質問として3つ用意する。</p>
+      <p>応用例: 音楽プレーヤー、音声案内、ゲームの効果音。</p>
+      <p>豆知識: MP3は、人の耳に聞こえにくい音の情報を減らして、ファイルを小さくしている。</p>
+      <p>終わりの確認: 図を見せながら、MP3が音になるまでを説明する。</p>
+    </li>
+  </ol>
+
+  <h2>目標に届いたかの確認</h2>
+  <p>ボタンとLEDを使う初めての課題を、配線からコードまで自分で作る。そのうえで、コードの1行がピンを動かすまでと、MP3が音になるまでの2つを、図を描いて説明する。</p>
+</main>
+</body>
+</html>
