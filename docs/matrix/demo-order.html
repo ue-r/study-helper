@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>かける順序の実験</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width:560px; margin:0 auto; padding:32px 20px; font:16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  h1 { font-size:1.4rem; }
+  .stage { position:relative; height:240px; border:1px solid #8888; border-radius:8px; margin:16px 0; }
+  .box, .ghost { position:absolute; left:calc(50% - 40px); top:80px; width:80px; height:80px; }
+  .ghost { border:2px dashed #888; box-sizing:border-box; }
+  .box { background:#2a9d8f99; transition:transform .6s; }
+  button { font:inherit; padding:8px 14px; margin:0 8px 8px 0; cursor:pointer; }
+  code { font-size:1rem; }
+</style>
+</head>
+<body>
+  <h1>かける順序の実験</h1>
+  <p>点線が元の正方形、色つきが動かした後の形です。</p>
+  <div class="stage"><div class="ghost"></div><div class="box" id="box"></div></div>
+  <button data-t="rotate(90deg) scaleX(2)">1</button>
+  <button data-t="scaleX(2) rotate(90deg)">2</button>
+  <button data-t="none">元に戻す</button>
+  <p><code id="code">transform: none;</code></p>
+  <script>
+    const box = document.getElementById('box'), code = document.getElementById('code');
+    document.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      box.style.transform = b.dataset.t;
+      code.textContent = 'transform: ' + b.dataset.t + ';';
+    }));
+  </script>
+</body>
+</html>
